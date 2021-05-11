@@ -27,7 +27,6 @@ ansible-playbook kubernetes_install.yml
               - vim
               - htop
               - docker.io
-***
 
 ## Delete
 ``` bash
@@ -46,4 +45,3 @@ ansible-playbook kubernetes_install.yml
             apt-get -y autoremove
             rm -rf /home/user/.kube
             reboot
-        ***
