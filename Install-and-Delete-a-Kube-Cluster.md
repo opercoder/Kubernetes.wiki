@@ -30,7 +30,7 @@ ansible-playbook kubernetes_install.yml
 
 ### Run Cluster
 On a control-plane node:
-`kubeadm init`
+`kubeadm init`\
 On other worker node:
 `kubeadm join arguments-returned-from-init`
 
