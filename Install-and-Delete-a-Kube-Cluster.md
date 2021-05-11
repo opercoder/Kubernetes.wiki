@@ -30,7 +30,7 @@ ansible-playbook kubernetes_install.yml
 
 ## Delete
 ``` bash
-ansible-playbook kubernetes_install.yml
+ansible-playbook kubernetes_delete.yml
 ```
 **kubernetes_delete.yml**
 
