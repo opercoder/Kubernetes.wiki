@@ -44,4 +44,3 @@ ansible-playbook kubernetes_delete.yml
             apt-get purge -y --allow-change-held-packages kubelet kubeadm kubectl kube*
             apt-get -y autoremove
             rm -rf /home/user/.kube
-            reboot
