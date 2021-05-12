@@ -1,4 +1,4 @@
-## Install
+# Install
 ``` bash
 ansible-playbook kubernetes_install.yml
 ```
@@ -53,7 +53,7 @@ On a control-plane node:
 On other worker node:
 `kubeadm join arguments-returned-from-init`
 
-## Delete
+# Delete
 ``` bash
 ansible-playbook kubernetes_delete.yml
 ```
