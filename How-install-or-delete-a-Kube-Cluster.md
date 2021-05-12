@@ -1,4 +1,5 @@
 # Install
+**1) Run ansible's playbook on kube hosts.**
 ``` bash
 ansible-playbook kubernetes_install.yml
 ```
@@ -47,11 +48,15 @@ ansible-playbook kubernetes_install.yml
   "storage-driver": "overlay2"  
 }  
 ```
-### Run Cluster
+
+**2) Run Cluster**\
 On a control-plane node:
 `kubeadm init`\
 On other worker node:
 `kubeadm join arguments-returned-from-init`
+
+
+***
 
 # Delete
 ``` bash
