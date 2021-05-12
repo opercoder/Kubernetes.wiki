@@ -1,5 +1,5 @@
 # Install
-**1) Run ansible's playbook on kube hosts.**
+**1) Run ansible's playbook to upgrade kube hosts.**
 ``` bash
 ansible-playbook kubernetes_install.yml
 ```
