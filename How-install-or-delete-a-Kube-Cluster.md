@@ -51,13 +51,35 @@ ansible-playbook kubernetes_install.yml
 
 **2) Run Cluster**\
 [HowTo](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)  
+
 On a control-plane node:
 `kubeadm init --control-plane-endpoint=cluster-endpoint`  
 If you run the command without control-plane-endpoint, highly available cluster will not be supported by kubeadm.  
-On other worker node:
-`kubeadm join arguments-returned-from-init`
 
+Your Kubernetes control-plane has initialized successfully!
 
+To start using your cluster, you need to run the following as a regular user:
+``` bash
+  mkdir -p $HOME/.kube  
+  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config  
+  sudo chown $(id -u):$(id -g) $HOME/.kube/config  
+```
+You should now deploy a pod network to the cluster.
+Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+  https://kubernetes.io/docs/concepts/cluster-administration/addons/
+
+You can now join any number of control-plane nodes by copying certificate authorities
+and service account keys on each node and then running the following as root:
+``` bash
+  kubeadm join control-plane:6443 --token xxx \
+        --discovery-token-ca-cert-hash sha256:xxx \
+        --control-plane 
+```
+Then you can join any number of worker nodes by running the following on each as root:
+``` bash
+kubeadm join control-plane.sirius.mix:6443 --token xxx \
+        --discovery-token-ca-cert-hash sha256:xxx 
+```
 ***
 
 # Delete
@@ -73,6 +95,6 @@ ansible-playbook kubernetes_delete.yml
         - name: Удаление Kubernetes
           ansible.builtin.shell: |
             echo -y | kubeadm reset
-            apt-get purge -y --allow-change-held-packages kubelet kubeadm kubectl kube*
+            apt-get purge -y --allow-change-held-packages kubelet kubeadm kubectl
             apt-get -y autoremove
             rm -rf /home/user/.kube
