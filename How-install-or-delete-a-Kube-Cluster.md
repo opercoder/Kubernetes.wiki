@@ -50,6 +50,7 @@ ansible-playbook kubernetes_install.yml
 ```
 
 **2) Run Cluster**\
+[https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/](HowTo)
 On a control-plane node:
 `kubeadm init`\
 On other worker node:
