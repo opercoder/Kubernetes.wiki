@@ -3,7 +3,7 @@
 ansible-playbook kubernetes_install.yml
 ```
 **kubernetes_install.yml**
-
+``` bash
 - hosts: kube
   become: true
   strategy: free
@@ -35,10 +35,10 @@ ansible-playbook kubernetes_install.yml
           - vim
           - htop
           - docker.io
-
+```
 **daemon.json**
-
-{  
+``` bash
+{ 
   "exec-opts": ["native.cgroupdriver=systemd"],  
   "log-driver": "json-file",  
   "log-opts": {  
@@ -46,7 +46,7 @@ ansible-playbook kubernetes_install.yml
   },  
   "storage-driver": "overlay2"  
 }  
-
+```
 ### Run Cluster
 On a control-plane node:
 `kubeadm init`\
