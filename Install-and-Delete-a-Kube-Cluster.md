@@ -28,7 +28,7 @@ ansible-playbook kubernetes_install.yml
               - htop
               - docker.io
 
-### Run Cluster
+### Run Cluster Test
 On a control-plane node:
 `kubeadm init`\
 On other worker node:
