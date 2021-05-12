@@ -50,9 +50,10 @@ ansible-playbook kubernetes_install.yml
 ```
 
 **2) Run Cluster**\
-[HowTo](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)\
+[HowTo](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)  
 On a control-plane node:
-`kubeadm init`\
+`kubeadm init --control-plane-endpoint=cluster-endpoint`  
+If you run the command without control-plane-endpoint, highly available cluster will not be supported by kubeadm.  
 On other worker node:
 `kubeadm join arguments-returned-from-init`
 
