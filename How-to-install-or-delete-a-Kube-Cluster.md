@@ -1,5 +1,5 @@
 # Install
-**1) Run ansible's playbook to upgrade kube hosts.**
+**1) Run ansible's playbook on kube hosts.**
 ``` bash
 ansible-playbook kubernetes_install.yml
 ```
@@ -51,7 +51,6 @@ ansible-playbook kubernetes_install.yml
 
 **2) Run Cluster**\
 [HowTo](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)  
-
 On a control-plane node:
 `kubeadm init --control-plane-endpoint dnsname_or_ipaddress:6443`  
 If you run the command without control-plane-endpoint, highly available cluster will not be supported by kubeadm.  
@@ -70,10 +69,9 @@ export KUBECONFIG=/etc/kubernetes/admin.conf
 
 ```
 
-You should now deploy a pod network to the cluster.
-Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
-  https://kubernetes.io/docs/concepts/cluster-administration/addons/
-kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"
+You should now deploy a pod network to the cluster.  
+Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at: https://kubernetes.io/docs/concepts/cluster-administration/addons/
+`kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"`
 
 You can now join any number of control-plane nodes by copying certificate authorities
 and service account keys on each node and then running the following as root:
