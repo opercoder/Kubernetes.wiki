@@ -69,25 +69,25 @@ export KUBECONFIG=/etc/kubernetes/admin.conf
 
 ```
 
-You should now deploy a pod network to the cluster.  
+**3)You should now deploy a pod network to the cluster.**  
 Run `kubectl apply -f [podnetwork].yaml` with one of the options listed at:  
 https://kubernetes.io/docs/concepts/cluster-administration/addons/  
 For example,  
 `kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"`
 
-You can now join any number of control-plane nodes by copying certificate authorities
-and service account keys on each node and then running the following as root:
+**4)You can now join any number of control-plane nodes by copying certificate authorities
+and service account keys on each node and then running the following as root:**  
 ``` bash
   kubeadm join control-plane:6443 --token xxx \
         --discovery-token-ca-cert-hash sha256:xxx \
         --control-plane 
 ```
-Then you can join any number of worker nodes by running the following on each as root:
+**5)Then you can join any number of worker nodes by running the following on each as root:**  
 ``` bash
 kubeadm join control-plane.sirius.mix:6443 --token xxx \
         --discovery-token-ca-cert-hash sha256:xxx 
 ```  
-If you do not have the token, you can get it by running the following command on the control-plane node:  
+**5.1)If you do not have the token, you can get it by running the following command on the control-plane node:**  
 `kubeadm token list`  
 By default, tokens expire after 24 hours. For create a new token: `kubeadm token create`  
 You can get `--discovery-token-ca-cert-hash` by runnig the following command chain on the control-plane node:  
@@ -95,12 +95,15 @@ You can get `--discovery-token-ca-cert-hash` by runnig the following command cha
 openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | \
   openssl dgst -sha256 -hex | sed 's/^.* //'
 ```
-In order to get a kubectl on some other computer(e.g. laptop) to talk to your cluster, you need to copy the admin kubeconfig file
-from your control-plane node to your workstation like this:  
+**6)In order to get a kubectl on some other computer(e.g. laptop) to talk to your cluster, you need to copy the admin kubeconfig file
+from your control-plane node to your workstation like this:**  
 ``` bash
 scp root@control-plane:/etc/kubernetes/admin.conf .
 kubectl --kubeconfig ./admin.conf get nodes
+
 ```
+**7) Install Dashboard**  
+`kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.2.0/aio/deploy/recommended.yaml`
 ***
 
 # Delete
