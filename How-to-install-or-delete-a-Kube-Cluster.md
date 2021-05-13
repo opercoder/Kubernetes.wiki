@@ -86,6 +86,20 @@ Then you can join any number of worker nodes by running the following on each as
 ``` bash
 kubeadm join control-plane.sirius.mix:6443 --token xxx \
         --discovery-token-ca-cert-hash sha256:xxx 
+```  
+If you do not have the token, you can get it by running the following command on the control-plane node:  
+`kubeadm token list`  
+By default, tokens expire after 24 hours. For create a new token: `kubeadm token create`  
+You can get `--discovery-token-ca-cert-hash` by runnig the following command chain on the control-plane node:  
+``` bash 
+openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | \
+  openssl dgst -sha256 -hex | sed 's/^.* //'
+```
+In order to get a kubectl on some other computer(e.g. laptop) to talk to your cluster, you need to copy the admin kubeconfig file
+from your control-plane node to your workstation like this:  
+``` bash
+scp root@control-plane:/etc/kubernetes/admin.conf .
+kubectl --kubeconfig ./admin.conf get nodes
 ```
 ***
 
