@@ -70,7 +70,9 @@ export KUBECONFIG=/etc/kubernetes/admin.conf
 ```
 
 You should now deploy a pod network to the cluster.  
-Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at: https://kubernetes.io/docs/concepts/cluster-administration/addons/
+Run `kubectl apply -f [podnetwork].yaml` with one of the options listed at:  
+https://kubernetes.io/docs/concepts/cluster-administration/addons/  
+For example,  
 `kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"`
 
 You can now join any number of control-plane nodes by copying certificate authorities
