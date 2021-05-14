@@ -78,9 +78,9 @@ For example,
 **4)You can now join any number of control-plane nodes by copying certificate authorities
 and service account keys on each node and then running the following as root:**  
 ``` bash
-  kubeadm join control-plane:6443 --token xxx \
+  kubeadm join control-plane.sirius.mix:6443 --token xxx \
         --discovery-token-ca-cert-hash sha256:xxx \
-        --control-plane 
+        --control-plane --certificate-key xxx
 ```
 **5)Then you can join any number of worker nodes by running the following on each as root:**  
 https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
