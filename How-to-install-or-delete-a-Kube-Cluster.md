@@ -52,7 +52,7 @@ ansible-playbook kubernetes_install.yml
 **2) Run Cluster**\
 [HowTo](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)  
 On a control-plane node:
-`kubeadm init --control-plane-endpoint dnsname_or_ipaddress:6443`  
+`kubeadm init --control-plane-endpoint dnsname_or_ipaddress:6443  --upload-certs`  
 If you run the command without control-plane-endpoint, highly available cluster will not be supported by kubeadm.  
 
 Your Kubernetes control-plane has initialized successfully!
@@ -83,6 +83,8 @@ and service account keys on each node and then running the following as root:**
         --control-plane 
 ```
 **5)Then you can join any number of worker nodes by running the following on each as root:**  
+https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
+
 ``` bash
 kubeadm join control-plane.sirius.mix:6443 --token xxx \
         --discovery-token-ca-cert-hash sha256:xxx 
