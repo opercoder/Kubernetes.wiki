@@ -9,7 +9,7 @@ ansible-playbook kubernetes_install.yml
   become: true
   strategy: free
   tasks:
-    - name: Обновляем apt cache
+    - name: Update apt cache
       shell: 'apt-get clean && apt-get update'
     - name: Установка Kubernetes
       ansible.builtin.shell: |
@@ -26,9 +26,9 @@ ansible-playbook kubernetes_install.yml
         src: /etc/ansible/daemon.json
         dest: /etc/docker/daemon.json
         follow: yes
-    - name: Перезапускаем Docker
+    - name: Restart Docker
       shell: 'systemctl enable docker && systemctl daemon-reload && systemctl restart docker'
-    - name: Отключаем swap на Ubuntu 18.04
+    - name: Turn off swap on Ubuntu 18.04
       shell: 'if [ -f "/swap.img" ] ; then swapoff -v /swap.img; fi && sed -i /swap/d /etc/fstab && if [ -f "/swap.img" ] ; then rm /swap.img; fi'
     - name: Install packages
       apt: 
@@ -77,14 +77,13 @@ For example,
 
 **4)You can now join any number of control-plane nodes by copying certificate authorities
 and service account keys on each node and then running the following as root:**  
+https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
 ``` bash
   kubeadm join control-plane.sirius.mix:6443 --token xxx \
         --discovery-token-ca-cert-hash sha256:xxx \
         --control-plane --certificate-key xxx
 ```
 **5)Then you can join any number of worker nodes by running the following on each as root:**  
-https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/
-
 ``` bash
 kubeadm join control-plane.sirius.mix:6443 --token xxx \
         --discovery-token-ca-cert-hash sha256:xxx 
